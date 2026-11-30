@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AuthFrame } from "@/components/auth/auth-frame";
 import { LoginForm } from "@/components/auth/login-form";
 import { rutaInternaSegura } from "@/lib/navigation";
 
@@ -22,31 +23,23 @@ export default async function LoginPage({
     : "/register";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-900">Iniciar sesión</h1>
-        <p className="mt-1 mb-5 text-sm text-slate-600">Accede a tu área de cliente.</p>
-
-        {registrado === "1" ? (
-          <p className="mb-4 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
-            Cuenta creada. Ya puedes iniciar sesión.
-          </p>
-        ) : null}
-
-        <LoginForm callbackUrl={callbackUrl} />
-
-        <p className="mt-5 text-center text-sm text-slate-600">
+    <AuthFrame
+      mode="login"
+      title="Inicia sesión"
+      description="Accede a tu área de cliente para seguir tu reparación y consultar tus pedidos."
+      notice={registrado === "1" ? (
+        <p className="mb-5 border border-[#ba4b34]/25 bg-[#f4e5dc] px-4 py-3 text-sm text-[#6b3125]" role="status">
+          Cuenta creada. Ya puedes iniciar sesión.
+        </p>
+      ) : null}
+      footer={<>
           ¿No tienes cuenta?{" "}
-          <Link href={registroHref} className="font-medium text-slate-900 underline">
+          <Link href={registroHref} className="font-semibold text-[#ba4b34] underline decoration-[#ba4b34]/40 underline-offset-4 hover:decoration-[#ba4b34]">
             Regístrate
           </Link>
-        </p>
-        <p className="mt-2 text-center text-sm">
-          <Link href="/" className="text-slate-500 hover:text-slate-900">
-            Volver al inicio
-          </Link>
-        </p>
-      </div>
-    </main>
+        </>}
+    >
+      <LoginForm callbackUrl={callbackUrl} />
+    </AuthFrame>
   );
 }

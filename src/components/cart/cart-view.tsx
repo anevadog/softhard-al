@@ -230,7 +230,7 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
       {aviso ? (
         <p
           role="status"
-          className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          className="mb-5 border border-[#d3a346]/40 bg-[#f5eddb] px-4 py-3 text-sm text-[#66501f]"
         >
           {aviso}
         </p>
@@ -246,8 +246,8 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
       ) : cargando || lineas.length === 0 ? (
         <CargandoCarrito />
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <ul className="space-y-4">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-8">
+          <ul className="space-y-3">
             {lineas.map(({ item, producto }) => (
               <LineaCarrito
                 key={producto.id}
@@ -259,25 +259,24 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
             ))}
           </ul>
 
-          <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
-            <h2 className="text-lg font-semibold text-slate-950">
-              Resumen del pedido
-            </h2>
+          <aside className="bg-[#20251f] p-5 text-[#f4f0e6] sm:p-7 lg:sticky lg:top-24">
+            <p className="font-mono text-[9px] font-semibold uppercase tracking-[.2em] text-[#ff9279]">Tu compra</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-.04em]">Resumen</h2>
 
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-slate-600">Unidades</dt>
-                <dd className="font-medium text-slate-900">{totalUnidades}</dd>
+                <dt className="text-[#c1c4b9]">Unidades</dt>
+                <dd className="font-medium text-[#f4f0e6]">{totalUnidades}</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-slate-600">Subtotal</dt>
-                <dd className="font-medium text-slate-900">
+                <dt className="text-[#c1c4b9]">Subtotal</dt>
+                <dd className="font-medium text-[#f4f0e6]">
                   {formatEuros(totalCentimos / 100)}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-t border-slate-200 pt-3 text-base font-semibold">
-                <dt className="text-slate-950">Total</dt>
-                <dd className="text-slate-950">
+              <div className="flex items-baseline justify-between gap-4 border-t border-white/20 pt-4 text-lg font-semibold">
+                <dt className="text-[#f4f0e6]">Total</dt>
+                <dd className="text-2xl tracking-[-.04em] text-[#ff9279]">
                   {formatEuros(totalCentimos / 100)}
                 </dd>
               </div>
@@ -286,7 +285,7 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
             {errorCheckout ? (
               <p
                 role="alert"
-                className="mt-5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800"
+                className="mt-5 border border-rose-300/50 bg-rose-950/40 px-3 py-2 text-sm text-rose-100"
               >
                 {errorCheckout}
               </p>
@@ -298,24 +297,23 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
                   type="button"
                   onClick={finalizarCompra}
                   disabled={enviando}
-                  className="mt-6 w-full rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-wait disabled:opacity-60"
+                  className="mt-6 min-h-12 w-full bg-[#ff7757] px-4 text-sm font-bold text-[#20251f] transition-colors hover:bg-[#ff9279] disabled:cursor-wait disabled:opacity-60"
                 >
                   {enviando ? "Creando pedido…" : "Finalizar compra"}
                 </button>
-                <p className="mt-3 text-xs leading-relaxed text-slate-500">
-                  El pedido se crea al instante y el stock se descuenta de forma
-                  segura.
+                <p className="mt-3 border-l-2 border-[#ff7757] pl-3 text-xs leading-relaxed text-[#b8bdb3]">
+                  El pedido pendiente reserva el stock y caduca a las 48 horas si no se paga.
                 </p>
               </>
             ) : (
               <>
                 <Link
                   href="/login?callbackUrl=%2Fcarrito"
-                  className="mt-6 block w-full rounded-lg bg-slate-950 px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-slate-800"
+                  className="mt-6 flex min-h-12 w-full items-center justify-center bg-[#ff7757] px-4 text-sm font-bold text-[#20251f] transition-colors hover:bg-[#ff9279]"
                 >
                   Finalizar compra
                 </Link>
-                <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                <p className="mt-3 border-l-2 border-[#ff7757] pl-3 text-xs leading-relaxed text-[#b8bdb3]">
                   Inicia sesión o crea una cuenta. Te devolveremos al carrito con
                   tus productos intactos.
                 </p>
@@ -324,7 +322,7 @@ export function CartView({ autenticado }: { autenticado: boolean }) {
 
             <Link
               href="/productos"
-              className="mt-5 inline-flex text-sm font-medium text-slate-700 underline underline-offset-2 transition-colors hover:text-slate-950"
+              className="mt-5 inline-flex text-xs font-semibold text-[#dbded4] underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#ff9279]"
             >
               Seguir comprando
             </Link>
@@ -357,25 +355,25 @@ function LineaCarrito({
   const maximoAlcanzado = item.quantity >= producto.stock;
 
   return (
-    <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <li className="border border-[#d8d2c7] bg-[#faf8f2] p-3 transition-colors hover:border-[#b9b1a3] sm:p-5">
       <div className="flex gap-4">
         <img
           src={producto.imageUrl ?? PLACEHOLDER}
           alt={producto.name}
           loading="lazy"
-          className="size-24 shrink-0 rounded-xl border border-slate-200 object-cover sm:size-28"
+          className="size-24 shrink-0 border border-[#ded8cc] bg-[#e8e4d9] object-cover sm:size-32"
         />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[.16em] text-[#ba4b34]">
                 {PRODUCT_CATEGORY_LABELS[producto.category]}
               </p>
-              <h2 className="mt-1 text-base font-semibold text-slate-950">
+              <h2 className="mt-1 text-base font-semibold tracking-tight text-[#20251f] sm:text-lg">
                 {producto.name}
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-[#73766d]">
                 {formatEuros(producto.price)} / unidad
               </p>
             </div>
@@ -384,7 +382,7 @@ function LineaCarrito({
               type="button"
               onClick={() => alEliminar(producto.id)}
               aria-label={`Eliminar ${producto.name} del carrito`}
-              className="flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+              className="flex size-9 shrink-0 items-center justify-center text-[#77796f] transition-colors hover:bg-rose-100 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700"
             >
               <TrashIcon className="size-4" />
             </button>
@@ -392,7 +390,7 @@ function LineaCarrito({
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white">
+              <div className="inline-flex items-center border border-[#cfc9bd] bg-[#f4f0e6]">
                 <button
                   type="button"
                   onClick={() =>
@@ -404,13 +402,13 @@ function LineaCarrito({
                   }
                   disabled={item.quantity <= 1}
                   aria-label={`Quitar una unidad de ${producto.name}`}
-                  className="flex size-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                  className="flex size-9 items-center justify-center text-[#454a43] transition-colors hover:bg-[#e8e4d9] disabled:cursor-not-allowed disabled:text-[#c5c0b5]"
                 >
                   <MinusIcon className="size-4" />
                 </button>
                 <span
                   aria-live="polite"
-                  className="min-w-10 border-x border-slate-200 px-2 text-center text-sm font-medium text-slate-900"
+                  className="min-w-10 border-x border-[#cfc9bd] px-2 text-center text-sm font-semibold text-[#20251f]"
                 >
                   {item.quantity}
                 </span>
@@ -425,23 +423,23 @@ function LineaCarrito({
                   }
                   disabled={maximoAlcanzado}
                   aria-label={`Añadir una unidad de ${producto.name}`}
-                  className="flex size-9 items-center justify-center text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                  className="flex size-9 items-center justify-center text-[#454a43] transition-colors hover:bg-[#e8e4d9] disabled:cursor-not-allowed disabled:text-[#c5c0b5]"
                 >
                   <PlusIcon className="size-4" />
                 </button>
               </div>
               {maximoAlcanzado ? (
-                <p className="mt-1.5 text-xs text-amber-600">
+                <p className="mt-1.5 text-xs text-[#956b22]">
                   Máximo disponible: {producto.stock}
                 </p>
               ) : null}
             </div>
 
             <div className="text-right">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[.16em] text-[#77796f]">
                 Subtotal
               </p>
-              <p className="mt-1 text-base font-semibold text-slate-950">
+              <p className="mt-1 text-lg font-semibold tracking-tight text-[#20251f]">
                 {formatEuros(subtotalCentimos / 100)}
               </p>
             </div>
@@ -454,19 +452,21 @@ function LineaCarrito({
 
 function CarritoVacio() {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-        <ShoppingCartIcon className="size-6" />
+    <div className="relative isolate overflow-hidden border border-[#d8d2c7] bg-[#faf8f2] px-6 py-14 text-center sm:py-20">
+      <span aria-hidden="true" className="absolute -right-8 -top-12 -z-10 select-none font-mono text-[240px] font-bold leading-none tracking-[-.12em] text-[#e9e4d9]">0</span>
+      <span className="mx-auto flex size-16 items-center justify-center bg-[#20251f] text-[#ff7757]">
+        <ShoppingCartIcon className="size-7" />
       </span>
-      <p className="mt-4 text-lg font-semibold text-slate-950">
+      <p className="mt-6 font-mono text-[9px] font-semibold uppercase tracking-[.2em] text-[#ba4b34]">Aún no has elegido</p>
+      <p className="mt-2 text-2xl font-semibold tracking-[-.04em] text-[#20251f] sm:text-3xl">
         Tu carrito está vacío
       </p>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#62675f]">
         Explora el catálogo y añade los productos que necesites.
       </p>
       <Link
         href="/productos"
-        className="mt-6 inline-flex rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+        className="mt-7 inline-flex min-h-12 items-center bg-[#ff7757] px-6 text-sm font-bold text-[#20251f] transition-colors hover:bg-[#ff9279]"
       >
         Ver productos
       </Link>
@@ -485,11 +485,11 @@ function CargandoCarrito() {
         {[0, 1].map((indice) => (
           <div
             key={indice}
-            className="h-40 animate-pulse rounded-2xl border border-slate-200 bg-white"
+            className="h-40 animate-pulse border border-[#d8d2c7] bg-[#faf8f2]"
           />
         ))}
       </div>
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <div className="h-64 animate-pulse border border-[#d8d2c7] bg-[#faf8f2]" />
     </div>
   );
 }
@@ -504,16 +504,16 @@ function ErrorCarrito({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-rose-200 bg-rose-50 px-6 py-10 text-center"
+      className="border border-rose-300 bg-rose-50 px-6 py-10 text-center"
     >
-      <p className="font-medium text-rose-900">{mensaje}</p>
+      <p className="font-semibold text-rose-900">{mensaje}</p>
       <p className="mt-2 text-sm text-rose-700">
         Tus productos siguen guardados en este navegador.
       </p>
       <button
         type="button"
         onClick={alReintentar}
-        className="mt-5 rounded-lg bg-rose-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-rose-800"
+        className="mt-5 min-h-11 bg-[#20251f] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#ba4b34]"
       >
         Reintentar
       </button>

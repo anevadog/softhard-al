@@ -8,12 +8,12 @@ import { AUTH_FORM_STATE_INICIAL, type AuthFormState } from "@/server/actions/au
 type Campo = "name" | "email" | "password" | "confirmPassword";
 
 const inputClass =
-  "w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none";
+  "min-h-12 w-full border border-[#cfc9bd] bg-[#faf8f2] px-3.5 text-sm text-[#20251f] outline-none transition focus:border-[#ba4b34] focus:ring-2 focus:ring-[#ff7757]/20";
 
 function FieldError({ messages }: { messages?: string[] }) {
   if (!messages?.length) return null;
 
-  return <p className="text-xs text-red-600">{messages[0]}</p>;
+  return <p className="text-xs text-rose-700">{messages[0]}</p>;
 }
 
 export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
@@ -52,13 +52,13 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
       ) : null}
 
       {state.status === "error" && state.message ? (
-        <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p className="border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
           {state.message}
         </p>
       ) : null}
 
-      <div className="space-y-1">
-        <label htmlFor="name" className="block text-sm font-medium text-slate-700">
+      <div className="space-y-1.5">
+        <label htmlFor="name" className="block text-xs font-semibold text-[#3b4039]">
           Nombre
         </label>
         <input
@@ -74,8 +74,8 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
         <FieldError messages={fieldErrors.name} />
       </div>
 
-      <div className="space-y-1">
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="block text-xs font-semibold text-[#3b4039]">
           Email
         </label>
         <input
@@ -91,8 +91,8 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
         <FieldError messages={fieldErrors.email} />
       </div>
 
-      <div className="space-y-1">
-        <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+      <div className="space-y-1.5">
+        <label htmlFor="password" className="block text-xs font-semibold text-[#3b4039]">
           Contraseña
         </label>
         <input
@@ -107,11 +107,11 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
           className={inputClass}
         />
         <FieldError messages={fieldErrors.password} />
-        <p className="text-xs text-slate-500">Mínimo 8 caracteres.</p>
+        <p className="text-[11px] text-[#77796f]">Mínimo 8 caracteres.</p>
       </div>
 
-      <div className="space-y-1">
-        <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700">
+      <div className="space-y-1.5">
+        <label htmlFor="confirmPassword" className="block text-xs font-semibold text-[#3b4039]">
           Repite la contraseña
         </label>
         <input
@@ -130,7 +130,7 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-60"
+        className="min-h-12 w-full bg-[#20251f] px-4 text-sm font-semibold text-[#f4f0e6] transition hover:bg-[#ba4b34] hover:text-[#20251f] disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? "Creando cuenta…" : "Crear cuenta"}
       </button>
