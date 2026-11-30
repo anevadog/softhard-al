@@ -36,6 +36,18 @@ Proyecto de portafolio de **Alexander Nevado**. Los usuarios, solicitudes, impor
 
 ![Landing de SoftHard A&L con los servicios, el proceso de reparación y el contacto](docs/capturas/landing.png)
 
+**Registro e inicio de sesión**
+
+<p>
+  <img src="docs/capturas/registro.png" width="480" alt="Registro de cliente con presentación del proceso de reparación y formulario de alta">
+  &nbsp;
+  <img src="docs/capturas/login.png" width="480" alt="Inicio de sesión de cliente con acceso al seguimiento de solicitudes y pedidos">
+</p>
+
+**Carrito vacío**
+
+![Estado vacío del carrito, con acceso directo al catálogo](docs/capturas/carrito-vacio.png)
+
 **Panel del encargado**
 
 ![Panel interno con el listado de solicitudes y los filtros por estado](docs/capturas/panel-encargado.png)
@@ -444,31 +456,9 @@ src/
     taller/                tarjetas, fichaje, notas, avisos e historiales del área de taller
     payments/              registro de cobro manual, resumen del cobro y botón de pago online
     invoices/              documento de factura, cadena de rectificativas, formularios y NIF
-  lib/
-    auth.ts, authz.ts      autenticación y permisos
-    navigation.ts          callback interno seguro tras login/registro
-    service-status.ts      máquina de transiciones de estado de las reparaciones
-    worker-requests.ts     agrupación y acciones del panel del trabajador
-    work-logs.ts           duración de fichajes y semanas/horas en Europe/Madrid
-    request-notes.ts       tipos y orden de las notas internas
-    inactivity.ts          plazo y estados de los avisos sin actividad
-    reports.ts             agregaciones de horas por trabajador y por reparación
-    format.ts              importes y fechas (siempre en hora de Madrid)
-    orders.ts              estados, transiciones, tipos y cálculo puro de pedidos
-    stock.ts               motivos, límites y textos del libro de stock
-    quotes.ts              reglas puras de importes y expiración
-    products.ts            categorías y tipos del catálogo
-    catalog.ts             filtros y textos de stock del catálogo público
-    cart.ts                persistencia, stock e importes del carrito
-    login-rate-limit.ts    política de intentos de inicio de sesión
-    payments.ts            reglas puras de cobro
-    vat.ts, invoices.ts    desglose de IVA y contenido de las facturas
-    nif.ts                 validación del NIF
-    dashboard.ts           periodos y agregados del dashboard de ingresos
-    csv.ts                 generación de CSV para Excel en español
-    email-templates.ts     plantillas de los emails transaccionales
-    seed-dates.ts          fechas relativas del histórico del seed
-    validations/           esquemas Zod
+  lib/                     autenticación, permisos, reglas de dominio y utilidades
+    validations/           esquemas Zod y sus tests
+    *.test.ts              tests unitarios junto a los módulos puros
   server/
     authorization.ts       guards requerirStaff y requerirPersonalTaller (rol revalidado en BD)
     actions/               Server Actions (mutaciones, carrito, checkout, panel, stock, taller, cobros, facturas, pagos y emails)

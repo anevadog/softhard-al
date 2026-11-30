@@ -22,5 +22,11 @@
 ## 2026-11-30 — Presentación del repositorio en GitHub
 
 - La revisión de solo lectura confirmó que `anevadog/softhard-al` es público y que el README remoto coincide con el README del `HEAD` local.
-- Las capturas remotas documentan la versión visual previa; se actualizarán después de validar las nuevas pantallas en escritorio y móvil. No publicar imágenes no verificadas.
-- El remoto tiene un commit adicional (`b1bbfe6`, añade `LICENSE`) cuyo padre es el `HEAD` local (`8c05778`). El dueño sincronizará `main` antes de publicar sus cambios; no se modificó GitHub desde el conector.
+- Las nuevas capturas de landing, registro, inicio de sesión y carrito vacío se revisaron en escritorio y se añadieron a `docs/capturas/`; el README local ya las referencia. Falta validación móvil antes de considerar cerrada la documentación visual.
+- El último commit remoto conocido (`b1bbfe6`, añade `LICENSE`) ya forma parte del historial local. `main` está un commit por delante de `origin/main` por la renovación visual; no se modificó GitHub desde el conector.
+
+## 2026-11-30 — Organización documental y siguiente reordenación
+
+- `docs/specs/`, `docs/capturas/`, `docs/plan.md` y `docs/decisiones.md` están en ubicaciones coherentes. No se moverán documentos.
+- El README describe ahora `src/lib` de forma resumida, ya que el código aún está plano. La reagrupación de sus módulos y tests queda pendiente de aprobar el mapa de movimientos.
+- La captura del carrito representa intencionadamente el estado vacío. No se añadieron productos demo ni se modificó la base de datos; la conexión local sigue rechazando la contraseña con `28P01`.
